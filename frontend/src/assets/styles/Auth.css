@@ -1,0 +1,221 @@
+
+/* AUTHENTICATION PAGE */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: #f4f7fb;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+  box-sizing: border-box;
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #123b63;
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.auth-card h3 {
+  text-align: center;
+  color: #123b63;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.auth-card > p {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+.auth-card form {
+  width: 100%;
+}
+
+.auth-card form > input {
+  width: 100%;
+  padding: 13px 14px;
+  margin: 10px 0;
+  border: 1px solid #d5dce5;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.auth-card form > input:focus {
+  border-color: #16a085;
+  box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.10);
+}
+
+/* LOGIN INSTRUCTION */
+
+.login-instruction {
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  margin: 15px 0 22px;
+  padding: 12px 15px;
+  background-color: #f4f8fc;
+  border-left: 3px solid #16a085;
+  border-radius: 6px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* BUTTONS */
+
+.auth-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #16a085;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-card button:hover {
+  background: #12816c;
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card .secondary-button {
+  background: #64748b;
+}
+
+.auth-card .secondary-button:hover {
+  background: #475569;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot-link {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.auth-card .forgot-button {
+  width: auto;
+  padding: 5px;
+  margin: 0;
+  background: transparent;
+  color: #16a085;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.auth-card .forgot-button:hover {
+  background: transparent;
+  color: #123b63;
+  text-decoration: underline;
+}
+
+/* OTP SELECTION */
+
+.otp-selection {
+  margin: 18px 0;
+  padding: 15px;
+  background: #f7f9fc;
+  border-radius: 7px;
+}
+
+.otp-selection h4 {
+  color: #123b63;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.otp-selection label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+  color: #444;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.otp-selection input[type="radio"] {
+  width: auto;
+  margin: 0;
+  accent-color: #16a085;
+}
+
+/* SUCCESS AND ERROR MESSAGE */
+
+.auth-message {
+  padding: 11px;
+  margin: 15px 0;
+  text-align: center;
+  color: #123b63;
+  background: #eaf5f2;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* LINKS */
+
+.auth-card a {
+  color: #16a085;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-card a:hover {
+  color: #123b63;
+  text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 20px 12px;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
+  }
+
+  .auth-card h2 {
+    font-size: 23px;
+  }
+
+  .auth-card h3 {
+    font-size: 20px;
+  }
+
+  .login-instruction {
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 10px;
+    margin: 12px 0 18px;
+  }
+}

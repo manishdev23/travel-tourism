@@ -1,0 +1,261 @@
+/* General Dashboard */
+.dashboard-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263238;
+}
+
+/* Navigation Bar */
+.dashboard-navbar {
+  width: 100%;
+  min-height: 75px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 6%;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  gap: 20px;
+}
+
+.dashboard-logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #087f8c;
+  white-space: nowrap;
+}
+
+.dashboard-logo span {
+  font-size: 28px;
+  margin-right: 5px;
+}
+
+.dashboard-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.dashboard-nav-links a {
+  text-decoration: none;
+  color: #34495e;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.dashboard-nav-links a:hover {
+  color: #08a6a6;
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 11px 23px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* Hero Section */
+.dashboard-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 60px 8%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 35, 55, 0.85),
+      rgba(0, 35, 55, 0.35)
+    ),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600')
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+  color: white;
+}
+
+.hero-subtitle {
+  color: #55e6c1;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero-content h1 {
+  font-size: 43px;
+  margin: 18px 0;
+  line-height: 1.2;
+}
+
+.hero-content h1 span {
+  color: #55e6c1;
+}
+
+.hero-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.explore-btn {
+  display: inline-block;
+  background: #08a6a6;
+  color: white;
+  padding: 14px 27px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  background: #067b82;
+  transform: translateY(-3px);
+}
+
+/* Dashboard Content */
+.dashboard-content {
+  padding: 60px 7%;
+}
+
+.dashboard-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.dashboard-heading h2 {
+  color: #163b50;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.dashboard-heading p {
+  color: #718096;
+  font-size: 16px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.dashboard-card {
+  display: block;
+  background: white;
+  padding: 30px 25px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #34495e;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+  border: 1px solid #edf0f3;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.card-icon {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+
+.dashboard-card h3 {
+  font-size: 21px;
+  color: #087f8c;
+  margin-bottom: 12px;
+}
+
+.dashboard-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+.dashboard-card span {
+  color: #087f8c;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Footer */
+.dashboard-footer {
+  background: #123b50;
+  color: white;
+  padding: 23px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 1000px) {
+  .dashboard-navbar {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-navbar {
+    padding: 15px 5%;
+  }
+
+  .dashboard-nav-links {
+    gap: 12px;
+  }
+
+  .dashboard-nav-links a {
+    font-size: 12px;
+  }
+
+  .dashboard-hero {
+    min-height: 350px;
+    padding: 40px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  .dashboard-content {
+    padding: 40px 5%;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 25px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
