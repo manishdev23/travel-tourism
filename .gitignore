@@ -2,6 +2,9 @@
 # Dependencies
 node_modules/
 **/node_modules/
+jspm_packages/
+bower_components/
+web_modules/
 
 # Environment variables and secrets
 .env
@@ -9,27 +12,70 @@ node_modules/
 !.env.example
 
 # Logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
 
 # Build files
 frontend/dist/
 backend/dist/
 build/
+dist/
+.next/
+out/
+.nuxt/
+.output/
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.nitro/
 
 # Uploads
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# TypeScript
+*.tsbuildinfo
+
+# NPM and Yarn caches
+.npm/
+.yarn-integrity
+.pnpm-store/
+
+# Editor files
+.vscode/
+.idea/
+.vscode-test/
 
 # Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# IDE files
-.vscode/
-.idea/
-
-# Coverage
-coverage/
+# Other temporary files
+*.tgz
+.eslintcache
+.stylelintcache
+.node_repl_history
+.tern-port
+.fusebox/
+.firebase/
+.serverless/
+.dynamodb/
+.grunt/
+lib-cov/

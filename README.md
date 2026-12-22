@@ -3,9 +3,9 @@
 
 ## Project Overview
 
-The Travel & Tourism Booking Platform is a MERN stack web application that helps users explore destinations, hotels, homestays, and tour packages.
+The Travel & Tourism Booking Platform is a full-stack MERN application that helps users explore destinations, hotels, homestays, and tour packages.
 
-Users can register, log in, view travel information, make bookings, and manage their bookings.
+Users can register, log in using Gmail OTP verification, explore travel information, make bookings, and manage their bookings.
 
 ## Technologies Used
 
@@ -13,8 +13,8 @@ Users can register, log in, view travel information, make bookings, and manage t
 - React.js
 - Vite
 - JavaScript
-- HTML
-- CSS
+- HTML5
+- CSS3
 - Axios
 - React Router
 
@@ -53,8 +53,9 @@ travel-tourism/
 
 ## Features
 
-- User Registration and Login
-- JWT Authentication
+- User Registration
+- Gmail OTP Verification
+- Secure User Login
 - Explore Destinations
 - View Hotels and Homestays
 - Tour Packages
@@ -62,13 +63,15 @@ travel-tourism/
 - Payment Records
 - Reviews and Ratings
 - Admin Dashboard
+- User Profile Management
 
 ## Installation
 
-### 1. Clone the Project
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/manishdev23/travel-tourism.git
+cd travel-tourism
 ```
 
 ### 2. Backend Setup
@@ -101,29 +104,23 @@ http://localhost:5173
 
 Create a `.env` file inside the backend folder.
 
-Configure:
+Configure the required variables:
+
 - PORT
 - MONGO_URI
 - JWT_SECRET
-- EMAIL_USER
-- EMAIL_PASSWORD
+- OTP_SECRET
+- SIGNOPS_SECRET_KEY
 - CLOUDINARY_CLOUD_NAME
 - CLOUDINARY_API_KEY
 - CLOUDINARY_API_SECRET
 
-Create a `.env` file inside the frontend folder.
-
-Configure:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-Never upload real passwords, API keys, or environment files to GitHub.
+Never upload actual passwords, API keys, or `.env` files to GitHub.
 
 ## Database
 
 MongoDB Atlas is used to store:
+
 - Users
 - Destinations
 - Hotels
@@ -135,7 +132,7 @@ MongoDB Atlas is used to store:
 
 ## Author
 
-Travel & Tourism Booking Platform
+Manish
 
 ## License
 
