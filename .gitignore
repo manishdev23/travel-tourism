@@ -79,3 +79,5 @@ desktop.ini
 .dynamodb/
 .grunt/
 lib-cov/
+
+npm create vite@latest frontend -- --tem.txt
