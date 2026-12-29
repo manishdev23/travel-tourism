@@ -1,0 +1,238 @@
+
+.travel-map-page {
+  background: #f5f8fc;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero */
+.map-hero {
+  min-height: 320px;
+  background:
+    linear-gradient(rgba(5, 30, 50, 0.7), rgba(5, 30, 50, 0.7)),
+    url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600')
+    center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+}
+
+.map-hero-content span {
+  color: #ffc857;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.map-hero-content h1 {
+  font-size: 43px;
+  margin: 18px 0;
+}
+
+.map-hero-content p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Main Section */
+.map-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 25px;
+}
+
+.map-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.map-heading span {
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.map-heading h2 {
+  color: #17324d;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.map-heading p {
+  color: #718096;
+  font-size: 15px;
+}
+
+/* Search */
+.map-search-form {
+  max-width: 800px;
+  margin: 0 auto 35px;
+  display: flex;
+  gap: 12px;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.map-search-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #dce3eb;
+  border-radius: 7px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.map-search-form input:focus {
+  border-color: #0d9488;
+}
+
+.map-search-form button {
+  background: #0d9488;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 0 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.map-search-form button:hover {
+  background: #08766e;
+}
+
+/* Popular Places */
+.popular-places {
+  margin-bottom: 30px;
+}
+
+.popular-places h3 {
+  color: #17324d;
+  font-size: 20px;
+  margin-bottom: 17px;
+}
+
+.place-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.place-chip {
+  background: white;
+  border: 1px solid #dce5ec;
+  color: #31536b;
+  border-radius: 25px;
+  padding: 11px 17px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.place-chip:hover {
+  background: #0d9488;
+  color: white;
+  border-color: #0d9488;
+}
+
+/* Map Container */
+.map-container {
+  background: white;
+  padding: 15px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.map-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 5px 18px;
+}
+
+.map-title h3 {
+  color: #17324d;
+  font-size: 18px;
+  margin: 0;
+}
+
+.map-title a {
+  color: #0d9488;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.map-title a:hover {
+  color: #08766e;
+  text-decoration: underline;
+}
+
+.map-container iframe {
+  display: block;
+  border-radius: 9px;
+}
+
+/* Back Button */
+.map-back {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.map-back-btn {
+  display: inline-block;
+  background: #17324d;
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.map-back-btn:hover {
+  background: #0d9488;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .map-hero-content h1 {
+    font-size: 30px;
+  }
+
+  .map-heading h2 {
+    font-size: 27px;
+  }
+
+  .map-search-form {
+    flex-direction: column;
+  }
+
+  .map-search-form button {
+    padding: 14px;
+  }
+
+  .map-container {
+    padding: 10px;
+  }
+
+  .map-container iframe {
+    height: 350px;
+  }
+
+  .map-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

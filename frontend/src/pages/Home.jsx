@@ -1,29 +1,42 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+
 import '../assets/styles/Home.css';
 
 function Home() {
   const destinations = [
     {
+      id: 3,
       name: 'Mysore Palace',
       location: 'Mysuru, Karnataka',
-      image: 'https://images.unsplash.com/photo-1600112356915-0897c9fca1c5?w=600'
+      image: 'https://images.unsplash.com/photo-1600112356915-0897c9fca1c5?w=600',
+      description: 'Explore the beautiful royal palace and rich heritage of Mysuru.'
     },
     {
+      id: 4,
       name: 'Coorg',
       location: 'Kodagu, Karnataka',
-      image: 'https://images.unsplash.com/photo-1597074866923-dc0589150358?w=600'
+      image: 'https://images.unsplash.com/photo-1597074866923-dc0589150358?w=600',
+      description: 'Enjoy beautiful green hills, coffee plantations and waterfalls.'
     },
     {
+      id: 5,
       name: 'Gokarna',
       location: 'Uttara Kannada, Karnataka',
-      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600'
+      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600',
+      description: 'Discover peaceful beaches and beautiful coastal views.'
     }
   ];
 
   return (
     <div className="home-page">
+
+      {/* Navigation Bar */}
+      <Navbar />
 
       {/* Hero Section */}
       <section className="hero-section">
@@ -36,19 +49,22 @@ function Home() {
             homestays and tour packages.
           </p>
 
-          <Link to="/destinations" className="home-btn">
-            Explore Destinations
-          </Link>
+          <div className="hero-buttons">
 
-          <Link to="/map" className="map-btn">
-            📍 Start Your Travel
-          </Link>
+            <Link to="/destinations" className="primary-btn">
+              Explore Destinations
+            </Link>
 
+            <Link to="/map" className="secondary-btn">
+              📍 Start Your Travel
+            </Link>
+
+          </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="home-about">
+      {/* Welcome Section */}
+      <section className="welcome-section">
 
         <h2>Welcome to Travel & Tourism</h2>
 
@@ -61,30 +77,38 @@ function Home() {
       </section>
 
       {/* Popular Destinations */}
-      <section className="destination-section">
+      <section className="popular-section">
 
         <h2>Popular Destinations</h2>
 
-        <div className="destination-grid">
+        <p className="section-description">
+          Explore some of the most beautiful places in Karnataka.
+        </p>
 
-          {destinations.map((place) => (
+        <div className="destination-container">
 
-            <div className="destination-card" key={place.name}>
+          {destinations.map((destination) => (
+
+            <div className="destination-card" key={destination.id}>
 
               <img
-                src={place.image}
-                alt={place.name}
+                src={destination.image}
+                alt={destination.name}
               />
 
               <div className="destination-info">
 
-                <h3>{place.name}</h3>
+                <h3>{destination.name}</h3>
 
-                <p>{place.location}</p>
+                <p className="destination-location">
+                  📍 {destination.location}
+                </p>
+
+                <p>{destination.description}</p>
 
                 <Link
-                  to="/destinations"
-                  className="view-btn"
+                  to={"/destinations/" + destination.id}
+                  className="view-details-btn"
                 >
                   View Details
                 </Link>
@@ -97,10 +121,17 @@ function Home() {
 
         </div>
 
+        <Link
+          to="/destinations"
+          className="all-destinations-btn"
+        >
+          View All Destinations
+        </Link>
+
       </section>
 
-      {/* Interactive Map Section */}
-      <section className="home-map-section">
+      {/* Start Your Journey */}
+      <section className="journey-section">
 
         <h2>Start Your Journey</h2>
 
@@ -114,6 +145,9 @@ function Home() {
         </Link>
 
       </section>
+
+      {/* Footer */}
+      <Footer />
 
     </div>
   );

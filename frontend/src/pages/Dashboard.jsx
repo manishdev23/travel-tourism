@@ -1,124 +1,133 @@
+
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import '../assets/styles/Dashboard.css';
+import { Link } from 'react-router-dom';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import './Dashboard.css';
 
 function Dashboard() {
-  const navigate = useNavigate();
+  let user = null;
 
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  try {
+    user = JSON.parse(localStorage.getItem('user') || 'null');
+  } catch {
+    user = null;
+  }
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    navigate('/login');
-  };
+  const userName = user?.name || user?.fullName || user?.username || 'Traveler';
+
+  const cards = [
+    {
+      icon: '🌍',
+      title: 'Destinations',
+      description: 'Explore beautiful places and discover new adventures.',
+      link: '/destinations',
+      button: 'Explore Now'
+    },
+    {
+      icon: '🏨',
+      title: 'Hotels',
+      description: 'Find comfortable hotels for your perfect stay.',
+      link: '/hotels',
+      button: 'Find Hotels'
+    },
+    {
+      icon: '🏡',
+      title: 'Homestays',
+      description: 'Enjoy peaceful and comfortable stays away from home.',
+      link: '/homestays',
+      button: 'View Homestays'
+    },
+    {
+      icon: '🧳',
+      title: 'Tour Packages',
+      description: 'Choose exciting travel packages for your next trip.',
+      link: '/packages',
+      button: 'View Packages'
+    },
+    {
+      icon: '🎫',
+      title: 'My Bookings',
+      description: 'View and manage your travel booking details.',
+      link: '/my-bookings',
+      button: 'View Bookings'
+    },
+    {
+      icon: '👤',
+      title: 'My Profile',
+      description: 'View and update your personal account details.',
+      link: '/profile',
+      button: 'View Profile'
+    }
+  ];
 
   return (
-    <div className="dashboard-page">
+    <>
+      <Navbar />
 
-      {/* Navigation Bar */}
-      <nav className="dashboard-navbar">
-        <div className="dashboard-logo">
-          <span>✈</span> Travel & Tourism
-        </div>
+      <main className="dashboard-page">
 
-        <div className="dashboard-nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/destinations">Destinations</Link>
-          <Link to="/hotels">Hotels</Link>
-          <Link to="/homestays">Homestays</Link>
-          <Link to="/packages">Tour Packages</Link>
-          <Link to="/my-bookings">My Bookings</Link>
-        </div>
+        <section className="dashboard-hero">
+          <div className="dashboard-hero-content">
+            <span className="dashboard-tag">
+              ✈ EXPLORE THE WORLD WITH US
+            </span>
 
-        <button className="logout-btn" onClick={handleLogout}>
-          Logout
-        </button>
-      </nav>
+            <h1>Welcome Back, {userName}!</h1>
 
-      {/* Welcome Section */}
-      <section className="dashboard-hero">
-        <div className="hero-content">
-          <p className="hero-subtitle">EXPLORE THE WORLD WITH US</p>
+            <p>
+              Discover beautiful destinations, book amazing hotels,
+              and make unforgettable travel memories.
+            </p>
 
-          <h1>
-            Welcome Back, <span>{user.name || 'Traveler'}!</span>
-          </h1>
+            <Link to="/destinations" className="dashboard-hero-btn">
+              Explore Destinations →
+            </Link>
+          </div>
+        </section>
+
+        <section className="dashboard-content">
+          <div className="dashboard-heading">
+            <span>YOUR TRAVEL JOURNEY</span>
+            <h2>Your Travel Dashboard</h2>
+            <p>Everything you need for your next adventure.</p>
+          </div>
+
+          <div className="dashboard-grid">
+            {cards.map((card) => (
+              <div className="dashboard-card" key={card.title}>
+                <div className="dashboard-card-icon">
+                  {card.icon}
+                </div>
+
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+
+                <Link to={card.link} className="dashboard-card-btn">
+                  {card.button} →
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="dashboard-bottom-banner">
+          <h2>Your Next Adventure Starts Here!</h2>
 
           <p>
-            Discover beautiful destinations, book amazing hotels,
-            and make unforgettable memories.
+            Explore new places, experience different cultures,
+            and create memories that last forever.
           </p>
 
-          <Link to="/destinations" className="explore-btn">
-            Explore Destinations
+          <Link to="/packages" className="dashboard-banner-btn">
+            Discover Tour Packages
           </Link>
-        </div>
-      </section>
+        </section>
 
-      {/* Dashboard Information */}
-      <section className="dashboard-content">
+      </main>
 
-        <div className="dashboard-heading">
-          <h2>Your Travel Dashboard</h2>
-          <p>Everything you need for your next journey.</p>
-        </div>
-
-        <div className="dashboard-cards">
-
-          <Link to="/destinations" className="dashboard-card">
-            <div className="card-icon">🌍</div>
-            <h3>Destinations</h3>
-            <p>Explore amazing places around the world.</p>
-            <span>Explore Now →</span>
-          </Link>
-
-          <Link to="/hotels" className="dashboard-card">
-            <div className="card-icon">🏨</div>
-            <h3>Hotels</h3>
-            <p>Find comfortable hotels for your stay.</p>
-            <span>Find Hotels →</span>
-          </Link>
-
-          <Link to="/homestays" className="dashboard-card">
-            <div className="card-icon">🏡</div>
-            <h3>Homestays</h3>
-            <p>Enjoy comfortable stays away from home.</p>
-            <span>View Homestays →</span>
-          </Link>
-
-          <Link to="/packages" className="dashboard-card">
-            <div className="card-icon">🧳</div>
-            <h3>Tour Packages</h3>
-            <p>Choose exciting travel packages.</p>
-            <span>View Packages →</span>
-          </Link>
-
-          <Link to="/my-bookings" className="dashboard-card">
-            <div className="card-icon">🎫</div>
-            <h3>My Bookings</h3>
-            <p>Check your travel booking details.</p>
-            <span>View Bookings →</span>
-          </Link>
-
-          <Link to="/profile" className="dashboard-card">
-            <div className="card-icon">👤</div>
-            <h3>My Profile</h3>
-            <p>View and manage your account.</p>
-            <span>View Profile →</span>
-          </Link>
-
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="dashboard-footer">
-        <p>
-          © 2026 Travel & Tourism. All Rights Reserved.
-        </p>
-      </footer>
-
-    </div>
+      <Footer />
+    </>
   );
 }
 

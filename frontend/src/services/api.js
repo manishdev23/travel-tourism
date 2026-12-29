@@ -1,3 +1,4 @@
+
 import axios from 'axios';
 
 // Create API instance
@@ -6,7 +7,9 @@ const API = axios.create({
 
   headers: {
     'Content-Type': 'application/json'
-  }
+  },
+
+  timeout: 15000
 });
 
 // Add authentication token to API requests
@@ -21,6 +24,7 @@ API.interceptors.request.use(
     return config;
   },
   (error) => {
+    console.error('Request Error:', error.message);
     return Promise.reject(error);
   }
 );
@@ -31,10 +35,19 @@ API.interceptors.response.use(
     return response;
   },
   (error) => {
-    console.error(
-      'API Error:',
-      error.response?.data?.message || error.message
-    );
+    if (error.response) {
+      console.error(
+        'API Error:',
+        error.response.data?.message || error.message
+      );
+    } else if (error.request) {
+      console.error(
+        'Network Error: Backend server is not responding.',
+        error.message
+      );
+    } else {
+      console.error('Request Setup Error:', error.message);
+    }
 
     return Promise.reject(error);
   }

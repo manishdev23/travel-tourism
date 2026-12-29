@@ -1,0 +1,225 @@
+
+.profile-page {
+  min-height: 100vh;
+  background: #f5f8fc;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.profile-hero {
+  min-height: 320px;
+  background:
+    linear-gradient(rgba(5, 30, 50, 0.75), rgba(5, 30, 50, 0.75)),
+    url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600')
+    center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  color: white;
+}
+
+.profile-hero-content span {
+  color: #ffc857;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.profile-hero-content h1 {
+  font-size: 44px;
+  margin: 18px 0;
+}
+
+.profile-hero-content p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Dashboard Button */
+.profile-dashboard-btn {
+  display: inline-block;
+  background: #164a2d;
+  color: white;
+  padding: 13px 24px;
+  border: 2px solid white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.profile-dashboard-btn:hover {
+  background: #ffd166;
+  color: #164a2d;
+  transform: translateY(-3px);
+}
+
+/* Profile Section */
+.profile-section {
+  padding: 65px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Profile Card */
+.profile-card {
+  width: 100%;
+  max-width: 550px;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #0d9488;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.profile-card-heading h2 {
+  color: #17324d;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.profile-card-heading p {
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Form */
+.profile-form-group {
+  margin-bottom: 22px;
+}
+
+.profile-form-group label {
+  display: block;
+  color: #17324d;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.profile-form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.profile-form-group input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+/* Message */
+.profile-message {
+  background: #e6f7f0;
+  color: #176b45;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* Update Button */
+.profile-update-btn {
+  width: 100%;
+  padding: 15px;
+  background: #0d9488;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile-update-btn:hover {
+  background: #08766e;
+  transform: translateY(-2px);
+}
+
+/* CTA Section */
+.profile-cta {
+  background: #17324d;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.profile-cta h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.profile-cta p {
+  color: #d5e0e9;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.profile-explore-btn {
+  display: inline-block;
+  background: #ffc857;
+  color: #17324d;
+  padding: 13px 28px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.profile-explore-btn:hover {
+  background: #f2b638;
+  transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .profile-hero-content h1 {
+    font-size: 32px;
+  }
+
+  .profile-hero-content span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .profile-card {
+    padding: 25px 20px;
+  }
+
+  .profile-card-heading h2 {
+    font-size: 22px;
+  }
+
+  .profile-cta h2 {
+    font-size: 25px;
+  }
+}

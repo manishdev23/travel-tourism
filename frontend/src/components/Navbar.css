@@ -1,52 +1,112 @@
-
+```css
 .navbar {
+  width: 100%;
+  min-height: 75px;
+  padding: 15px 5%;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  padding: 18px 6%;
-  background: white;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-sizing: border-box;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #087e65;
-  font-size: 24px;
+.navbar-logo {
+  font-size: 23px;
   font-weight: bold;
+  color: #087f8c;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.nav-links {
+.navbar-links {
   display: flex;
-  gap: 25px;
-}
-
-.nav-links a,
-.nav-buttons a {
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.nav-links a:hover {
-  color: #087e65;
-}
-
-.nav-buttons {
-  display: flex;
-  gap: 12px;
   align-items: center;
+  gap: 20px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #087f8c;
+}
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-btn,
+.register-btn {
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .login-btn {
-  padding: 10px 18px;
+  color: #087f8c;
+  border: 2px solid #087f8c;
+}
+
+.login-btn:hover {
+  background: #087f8c;
+  color: #ffffff;
 }
 
 .register-btn {
-  background: #087e65;
-  color: white !important;
-  padding: 10px 18px;
-  border-radius: 6px;
+  color: #ffffff;
+  background: #087f8c;
+  border: 2px solid #087f8c;
 }
+
+.register-btn:hover {
+  background: #05616b;
+  border-color: #05616b;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1000px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .navbar-links {
+    gap: 12px;
+  }
+
+  .navbar-links a {
+    font-size: 13px;
+  }
+
+  .navbar-auth {
+    justify-content: center;
+  }
+}
+```

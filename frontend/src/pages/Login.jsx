@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import API from '../services/api';
 import '../assets/styles/Auth.css';
@@ -29,6 +29,21 @@ function Login() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Resend OTP states
+  const [resending, setResending] = useState(false);
+  const [resendTimer, setResendTimer] = useState(0);
+
+  // OTP resend countdown
+  useEffect(() => {
+    if (resendTimer <= 0) return;
+
+    const timer = setTimeout(() => {
+      setResendTimer((previous) => previous - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [resendTimer]);
+
   // Login form changes
   const handleChange = (e) => {
     setForm({
@@ -52,7 +67,7 @@ function Login() {
     }));
   };
 
-  // LOGIN: Send Gmail OTP only
+  // LOGIN: Send Gmail OTP
   const handleLogin = async (e) => {
     e.preventDefault();
     setMessage('');
@@ -80,9 +95,11 @@ function Login() {
 
       setChallengeId(response.data.challengeId);
       setOtpSent(true);
+      setResendTimer(30);
 
       setForm((previous) => ({
         ...previous,
+        email,
         otp: ''
       }));
 
@@ -90,6 +107,7 @@ function Login() {
         response.data.message ||
         'Gmail OTP sent successfully. Check your inbox.'
       );
+
     } catch (error) {
       setMessage(
         error.response?.data?.message ||
@@ -98,6 +116,59 @@ function Login() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  // LOGIN: RESEND GMAIL OTP
+  const handleResendOtp = async () => {
+    if (resending || resendTimer > 0 || loading) return;
+
+    if (!form.email || !form.password) {
+      setMessage('Please enter your Gmail address and password again.');
+      setOtpSent(false);
+      return;
+    }
+
+    setResending(true);
+    setMessage('');
+
+    try {
+      const response = await API.post('/auth/login', {
+        email: form.email.trim().toLowerCase(),
+        password: form.password
+      });
+
+      if (!response.data.challengeId) {
+        throw new Error(
+          'New OTP challenge ID was not returned by the server.'
+        );
+      }
+
+      // Replace old challenge ID with the new one
+      setChallengeId(response.data.challengeId);
+
+      // Clear previous OTP
+      setForm((previous) => ({
+        ...previous,
+        otp: ''
+      }));
+
+      setOtpSent(true);
+      setResendTimer(30);
+
+      setMessage(
+        response.data.message ||
+        'A new verification OTP has been sent to your Gmail.'
+      );
+
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message ||
+        error.message ||
+        'Unable to resend OTP. Please try again.'
+      );
+    } finally {
+      setResending(false);
     }
   };
 
@@ -131,10 +202,11 @@ function Login() {
         JSON.stringify(response.data.user)
       );
 
-      // Display successful login message
       setMessage(
         'Login successful! Welcome to Travel & Tourism.'
       );
+
+      setResendTimer(0);
 
       // Redirect after 2 seconds
       setTimeout(() => {
@@ -200,6 +272,7 @@ function Login() {
         response.data.message ||
         'Password reset OTP sent successfully.'
       );
+
     } catch (error) {
       setMessage(
         error.response?.data?.message ||
@@ -250,6 +323,7 @@ function Login() {
       setMode('login');
       setOtpSent(false);
       setChallengeId('');
+      setResendTimer(0);
 
       setForm({
         email: resetForm.email.trim().toLowerCase(),
@@ -265,6 +339,7 @@ function Login() {
         newPassword: '',
         confirmPassword: ''
       });
+
     } catch (error) {
       setMessage(
         error.response?.data?.message ||
@@ -281,6 +356,7 @@ function Login() {
     setOtpSent(false);
     setChallengeId('');
     setMessage('');
+    setResendTimer(0);
 
     setResetForm({
       email: '',
@@ -296,6 +372,7 @@ function Login() {
   const goBackToLoginForm = () => {
     setOtpSent(false);
     setChallengeId('');
+    setResendTimer(0);
 
     setForm((previous) => ({
       ...previous,
@@ -363,6 +440,7 @@ function Login() {
                       setMode('forgot');
                       setOtpSent(false);
                       setChallengeId('');
+                      setResendTimer(0);
                       setMessage('');
                     }}
                   >
@@ -404,6 +482,24 @@ function Login() {
                   {loading
                     ? 'Verifying...'
                     : 'Verify OTP & Login'}
+                </button>
+
+                {/* RESEND OTP BUTTON */}
+                <button
+                  type="button"
+                  className="resend-otp-btn"
+                  onClick={handleResendOtp}
+                  disabled={
+                    resending ||
+                    resendTimer > 0 ||
+                    loading
+                  }
+                >
+                  {resending
+                    ? 'Sending New OTP...'
+                    : resendTimer > 0
+                      ? `Resend OTP in ${resendTimer}s`
+                      : 'Resend OTP'}
                 </button>
 
                 <button

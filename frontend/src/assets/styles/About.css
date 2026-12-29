@@ -1,0 +1,287 @@
+
+.about-page {
+  background: #f5f8fc;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* Hero */
+.about-hero {
+  min-height: 350px;
+  background:
+    linear-gradient(rgba(5, 30, 50, 0.7), rgba(5, 30, 50, 0.7)),
+    url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600')
+    center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+}
+
+.about-hero-content span,
+.about-label,
+.about-section-heading span {
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.about-hero-content span {
+  color: #ffc857;
+}
+
+.about-hero-content h1 {
+  font-size: 43px;
+  max-width: 800px;
+  margin: 18px auto;
+  line-height: 1.2;
+}
+
+.about-hero-content p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Welcome */
+.about-welcome {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-welcome-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.about-welcome-content h2 {
+  font-size: 34px;
+  color: #17324d;
+  margin: 15px 0;
+}
+
+.about-welcome-content p {
+  color: #68788a;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.about-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background: #0d9488;
+  color: white;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.about-btn:hover {
+  background: #08766e;
+  transform: translateY(-2px);
+}
+
+/* Mission */
+.about-mission {
+  background: #17324d;
+  color: white;
+  text-align: center;
+  padding: 65px 25px;
+}
+
+.mission-content {
+  max-width: 800px;
+  margin: auto;
+}
+
+.mission-content span {
+  color: #ffc857;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.mission-content h2 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.mission-content p {
+  color: #d5e0e9;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Services */
+.about-services {
+  max-width: 1200px;
+  margin: auto;
+  padding: 70px 25px;
+}
+
+.about-section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-section-heading h2 {
+  font-size: 34px;
+  color: #17324d;
+  margin: 12px 0;
+}
+
+.about-section-heading p {
+  color: #718096;
+  font-size: 15px;
+}
+
+.about-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.about-service-card {
+  background: white;
+  padding: 28px 22px;
+  border-radius: 13px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.about-service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.service-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #e0f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.about-service-card h3 {
+  color: #17324d;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.about-service-card p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 72px;
+}
+
+.about-service-card a {
+  display: inline-block;
+  color: #0d9488;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.about-service-card a:hover {
+  color: #17324d;
+}
+
+/* CTA */
+.about-cta {
+  background:
+    linear-gradient(rgba(5, 30, 50, 0.75), rgba(5, 30, 50, 0.75)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600')
+    center/cover no-repeat;
+  text-align: center;
+  color: white;
+  padding: 65px 20px;
+}
+
+.about-cta h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.about-cta p {
+  color: #e2e8f0;
+  margin-bottom: 25px;
+}
+
+.about-cta-btn {
+  display: inline-block;
+  background: #ffc857;
+  color: #17324d;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.about-cta-btn:hover {
+  background: #f2b638;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-welcome {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .about-hero-content h1 {
+    font-size: 30px;
+  }
+
+  .about-welcome {
+    grid-template-columns: 1fr;
+    padding: 45px 20px;
+  }
+
+  .about-welcome-image img {
+    height: 260px;
+  }
+
+  .about-welcome-content h2 {
+    font-size: 27px;
+  }
+
+  .about-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section-heading h2,
+  .mission-content h2 {
+    font-size: 28px;
+  }
+
+  .about-cta h2 {
+    font-size: 26px;
+  }
+}

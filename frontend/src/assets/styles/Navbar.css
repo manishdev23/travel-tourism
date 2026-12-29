@@ -1,4 +1,5 @@
 
+/* Main Navbar */
 .navbar {
   width: 100%;
   min-height: 75px;
@@ -11,6 +12,7 @@
   gap: 20px;
 }
 
+/* Website Logo */
 .navbar-logo {
   color: white;
   font-size: 22px;
@@ -19,6 +21,7 @@
   white-space: nowrap;
 }
 
+/* Navigation Links */
 .navbar-links {
   display: flex;
   align-items: center;
@@ -37,6 +40,7 @@
   color: #ffd166;
 }
 
+/* Login and Register */
 .navbar-auth {
   display: flex;
   align-items: center;
@@ -74,6 +78,26 @@
   background: #f5b942;
 }
 
+/* Logout Button */
+.logout-btn {
+  background: #ffd166;
+  color: #164a2d;
+  border: 1px solid #ffd166;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #f5b942;
+  border-color: #f5b942;
+  transform: translateY(-2px);
+}
+
 /* Responsive Design */
 @media (max-width: 1000px) {
   .navbar {
@@ -91,6 +115,10 @@
   .navbar {
     flex-direction: column;
     padding: 15px;
+  }
+
+  .navbar-logo {
+    font-size: 20px;
   }
 
   .navbar-links {

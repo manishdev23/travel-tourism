@@ -104,12 +104,43 @@
   cursor: not-allowed;
 }
 
+/* SECONDARY BUTTON */
+
 .auth-card .secondary-button {
   background: #64748b;
 }
 
 .auth-card .secondary-button:hover {
   background: #475569;
+}
+
+/* RESEND OTP BUTTON */
+
+.auth-card .resend-otp-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #ffffff;
+  color: #16a085;
+  border: 1px solid #16a085;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-card .resend-otp-btn:hover:not(:disabled) {
+  background: #16a085;
+  color: #ffffff;
+}
+
+.auth-card .resend-otp-btn:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-color: #cbd5e1;
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 /* FORGOT PASSWORD */
@@ -217,5 +248,11 @@
     line-height: 1.6;
     padding: 10px;
     margin: 12px 0 18px;
+  }
+
+  .auth-card button,
+  .auth-card .resend-otp-btn {
+    font-size: 14px;
+    padding: 12px;
   }
 }
