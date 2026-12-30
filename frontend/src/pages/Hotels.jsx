@@ -1,41 +1,49 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import '../assets/styles/Hotels.css';
 
 const hotels = [
   {
-    id: 1,
+    id: '1',
     name: 'Ocean View Hotel',
-    location: 'Goa',
-    price: '₹2,500',
+    location: 'Goa, India',
+    price: 2500,
     rating: '4.8',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900',
-    description: 'Enjoy a relaxing stay with beautiful ocean views and modern facilities.'
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+    description:
+      'Enjoy a relaxing stay with beautiful views, modern rooms and excellent hospitality.',
+    nearbyPlaces: 'tourist places near Goa'
   },
   {
-    id: 2,
+    id: '2',
     name: 'Green Valley Resort',
-    location: 'Coorg',
-    price: '₹3,500',
+    location: 'Coorg, Karnataka',
+    price: 3500,
     rating: '4.7',
-    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900',
-    description: 'Experience peaceful surroundings and beautiful green landscapes.'
+    image: 'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800',
+    description:
+      'Experience a peaceful holiday surrounded by the beautiful green hills of Coorg.',
+    nearbyPlaces: 'tourist places near Coorg Karnataka'
   },
   {
-    id: 3,
+    id: '3',
     name: 'Lake View Hotel',
-    location: 'Kerala',
-    price: '₹3,000',
+    location: 'Kerala, India',
+    price: 3000,
     rating: '4.6',
-    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900',
-    description: 'Stay comfortably and enjoy scenic views during your Kerala trip.'
+    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
+    description:
+      'Relax in a comfortable hotel with scenic surroundings and excellent facilities.',
+    nearbyPlaces: 'tourist places in Kerala'
   }
 ];
 
 function Hotels() {
+  const navigate = useNavigate();
+
   const isLoggedIn = Boolean(localStorage.getItem('token'));
 
   return (
@@ -44,111 +52,189 @@ function Hotels() {
 
       <main className="hotels-page">
 
-        {/* Hero Section */}
-        <section className="hotels-hero">
-          <div className="hotels-hero-content">
-            <span>COMFORT • LUXURY • RELAXATION</span>
+        {/* =========================
+            HERO SECTION
+        ========================= */}
 
-            <h1>Find Your Perfect Stay</h1>
+        <section className="hotels-hero">
+
+          <div className="hotels-hero-content">
+
+            <span>COMFORTABLE STAYS, MEMORABLE JOURNEYS</span>
+
+            <h1>Discover Amazing Hotels</h1>
 
             <p>
-              Discover comfortable hotels and beautiful resorts
-              for a memorable travel experience.
+              Find comfortable hotels and resorts for your perfect holiday.
+              Enjoy relaxing stays at beautiful destinations.
             </p>
 
             <div className="hotels-hero-buttons">
-              <Link to="/destinations" className="explore-hotels-btn">
-                Explore Destinations
-              </Link>
+
+              <a href="#hotel-list" className="hotels-hero-btn">
+                Explore Hotels ↓
+              </a>
 
               {isLoggedIn && (
-                <Link to="/dashboard" className="back-dashboard-btn">
+                <button
+                  type="button"
+                  className="hotels-dashboard-btn"
+                  onClick={() => navigate('/dashboard')}
+                >
                   ← Back to Dashboard
-                </Link>
+                </button>
               )}
+
             </div>
+
           </div>
+
         </section>
 
-        {/* Hotels Section */}
-        <section className="hotels-section">
-          <div className="hotels-heading">
-            <span>EXPLORE ACCOMMODATIONS</span>
-            <h2>Popular Hotels & Resorts</h2>
-            <p>Choose the perfect place to relax during your journey.</p>
+        {/* =========================
+            POPULAR HOTELS
+        ========================= */}
+
+        <section className="hotels-section" id="hotel-list">
+
+          <div className="hotels-section-heading">
+
+            <span>OUR ACCOMMODATIONS</span>
+
+            <h2>Popular Hotels</h2>
+
+            <p>
+              Choose the perfect stay for your next journey.
+            </p>
+
           </div>
 
           <div className="hotels-grid">
+
             {hotels.map((hotel) => (
+
               <div className="hotel-card" key={hotel.id}>
 
-                <div className="hotel-image">
-                  <img src={hotel.image} alt={hotel.name} />
+                {/* Hotel Image */}
+
+                <div className="hotel-card-image">
+
+                  <img
+                    src={hotel.image}
+                    alt={hotel.name}
+                  />
 
                   <span className="hotel-rating">
-                    ★ {hotel.rating}
+                    ⭐ {hotel.rating} / 5
                   </span>
+
                 </div>
 
-                <div className="hotel-content">
-                  <span className="hotel-location">
-                    📍 {hotel.location}
-                  </span>
+                {/* Hotel Information */}
+
+                <div className="hotel-card-content">
 
                   <h3>{hotel.name}</h3>
 
-                  <p>{hotel.description}</p>
+                  <p className="hotel-card-location">
+                    📍 {hotel.location}
+                  </p>
 
-                  <div className="hotel-bottom">
-                    <div className="hotel-price">
-                      <small>Starting from</small>
-                      <h2>{hotel.price}</h2>
-                      <span>per night</span>
+                  <p className="hotel-card-description">
+                    {hotel.description}
+                  </p>
+
+                  {/* Price and Details Button */}
+
+                  <div className="hotel-card-bottom">
+
+                    <div className="hotel-card-price">
+
+                      <strong>
+                        ₹{hotel.price.toLocaleString('en-IN')}
+                      </strong>
+
+                      <span>/ night</span>
+
                     </div>
 
                     <Link
-                      to={'/hotels/' + hotel.id}
-                      className="hotel-btn"
+                      to={`/hotels/${hotel.id}`}
+                      className="view-hotel-btn"
                     >
                       View Hotel →
                     </Link>
+
                   </div>
+
+                  {/* Google Search and Maps */}
+
+                  <div className="hotel-google-links">
+
+                    <a
+                      href={`https://www.google.com/search?q=${encodeURIComponent(
+                        hotel.name + ' ' + hotel.location
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="google-search-btn"
+                    >
+                      🔎 Search on Google
+                    </a>
+
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        hotel.name + ' ' + hotel.location
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="google-map-btn"
+                    >
+                      📍 Find on Google Maps
+                    </a>
+
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        hotel.nearbyPlaces
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nearby-places-btn"
+                    >
+                      🗺️ Nearby Tourist Places
+                    </a>
+
+                  </div>
+
                 </div>
 
               </div>
+
             ))}
+
           </div>
+
         </section>
 
-        {/* Benefits Section */}
-        <section className="hotel-benefits">
-          <div className="hotel-benefit">
-            <span>🏨</span>
-            <h3>Comfortable Stays</h3>
-            <p>Explore accommodation options for your trip.</p>
-          </div>
+        {/* =========================
+            BOOKING CTA
+        ========================= */}
 
-          <div className="hotel-benefit">
-            <span>📍</span>
-            <h3>Great Locations</h3>
-            <p>Discover hotels in beautiful travel destinations.</p>
-          </div>
-
-          <div className="hotel-benefit">
-            <span>💰</span>
-            <h3>Budget Options</h3>
-            <p>Compare different stays and prices.</p>
-          </div>
-        </section>
-
-        {/* CTA Section */}
         <section className="hotels-cta">
-          <h2>Plan Your Perfect Stay!</h2>
-          <p>Find your favorite destination and start your journey.</p>
 
-          <Link to="/contact" className="hotels-cta-btn">
-            Contact Us
+          <h2>Find Your Perfect Stay</h2>
+
+          <p>
+            Make your journey comfortable with our hotel recommendations.
+          </p>
+
+          <Link
+            to="/booking"
+            className="hotels-cta-btn"
+          >
+            Start Your Booking →
           </Link>
+
         </section>
 
       </main>

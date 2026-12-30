@@ -1,0 +1,138 @@
+
+.booking-page {
+  min-height: 100vh;
+  background: #f4f8f5;
+  font-family: Arial, sans-serif;
+  padding-bottom: 60px;
+}
+
+.booking-hero {
+  min-height: 260px;
+  padding: 65px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #123b29, #28734b);
+}
+
+.booking-hero span {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #ffd166;
+}
+
+.booking-hero h1 {
+  font-size: 40px;
+  margin: 18px 0 12px;
+}
+
+.booking-hero p {
+  font-size: 16px;
+  color: #e8f3eb;
+}
+
+.booking-container {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+.booking-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  padding: 38px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.booking-card h2 {
+  color: #174b30;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.booking-subtitle {
+  color: #777;
+  margin-bottom: 28px;
+}
+
+.booking-field {
+  margin-bottom: 22px;
+}
+
+.booking-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: bold;
+  color: #263d30;
+}
+
+.booking-field input,
+.booking-field select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d6dfd8;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.booking-field input:focus,
+.booking-field select:focus {
+  border-color: #28734b;
+  box-shadow: 0 0 0 3px rgba(40, 115, 75, 0.1);
+}
+
+.booking-field input[readonly] {
+  background: #f1f5f2;
+  color: #52665a;
+}
+
+.booking-submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: #1c673e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-submit-btn:hover {
+  background: #12472a;
+  transform: translateY(-2px);
+}
+
+.booking-back-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #1c673e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.booking-back-link:hover {
+  text-decoration: underline;
+}
+
+.booking-loading {
+  padding: 100px;
+  text-align: center;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .booking-hero h1 {
+    font-size: 30px;
+  }
+
+  .booking-card {
+    padding: 25px 20px;
+  }
+}

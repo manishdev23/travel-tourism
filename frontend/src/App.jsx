@@ -49,6 +49,7 @@ function App() {
       {/* General Pages */}
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/map" element={<Map />} />
 
       {/* Destination Pages */}
       <Route path="/destinations" element={<Destinations />} />
@@ -121,8 +122,6 @@ function App() {
 
       {/* 404 - Page Not Found */}
       <Route path="*" element={<NotFound />} />
-
-      <Route path="/map" element={<Map />} />
 
     </Routes>
   );

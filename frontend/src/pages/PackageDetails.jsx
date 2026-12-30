@@ -1,31 +1,135 @@
 
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import PageLayout from './PageLayout';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import '../assets/styles/PackageDetails.css';
 
-const packages = {
-    1: { name: 'Goa Holiday Package', duration: '3 Days / 2 Nights', price: 7500, description: 'Enjoy beaches, sightseeing and local food.' },
-    2: { name: 'Kerala Nature Package', duration: '5 Days / 4 Nights', price: 12000, description: 'Explore backwaters, tea gardens and nature.' },
-    3: { name: 'Coorg Adventure Package', duration: '3 Days / 2 Nights', price: 6500, description: 'Visit waterfalls, coffee estates and hills.' },
-    4: { name: 'Manali Snow Package', duration: '6 Days / 5 Nights', price: 15000, description: 'Enjoy mountain views and snowy landscapes.' }
-};
+const packages = [
+  {
+    id: '1',
+    name: 'Goa Holiday Package',
+    duration: '3 Days / 2 Nights',
+    price: 7500,
+    image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200',
+    description:
+      'Enjoy beautiful beaches, sightseeing, water activities and delicious local food with our Goa holiday package.',
+    highlights: [
+      'Visit beautiful Goa beaches',
+      'Explore famous tourist attractions',
+      'Enjoy local Goan food',
+      'Experience water activities',
+      'Comfortable accommodation',
+      'Memorable sightseeing experience'
+    ]
+  },
+  {
+    id: '2',
+    name: 'Coorg Nature Package',
+    duration: '2 Days / 1 Night',
+    price: 5500,
+    image: 'https://images.unsplash.com/photo-1511497584788-876760111969?w=1200',
+    description: 'Explore green hills, waterfalls and beautiful coffee plantations in Coorg.',
+    highlights: [
+      'Visit coffee plantations',
+      'Explore waterfalls',
+      'Enjoy nature sightseeing',
+      'Comfortable accommodation'
+    ]
+  }
+];
 
 function PackageDetails() {
-    const { id } = useParams();
-    const item = packages[id];
+  const { id } = useParams();
+  const selectedPackage = packages.find((item) => item.id === id);
 
-    if (!item) {
-        return <PageLayout title="Package not found" description="This package does not exist." />;
-    }
-
+  if (!selectedPackage) {
     return (
-        <PageLayout title={item.name} description="Tour package details">
-            <h2>{item.duration}</h2>
-            <p>{item.description}</p>
-            <h3>Price: ₹{item.price} per person</h3>
-            <Link to="/booking" className="action-link">Book This Package</Link>
-        </PageLayout>
+      <>
+        <Navbar />
+        <div className="package-not-found">
+          <h2>Package Not Found</h2>
+          <Link to="/packages">Back to Packages</Link>
+        </div>
+        <Footer />
+      </>
     );
+  }
+
+  return (
+    <>
+      <Navbar />
+
+      <div className="package-details-page">
+        <section
+          className="package-details-hero"
+          style={{ backgroundImage: `url(${selectedPackage.image})` }}
+        >
+          <div className="package-details-overlay">
+            <span className="package-label">TRAVEL PACKAGE</span>
+            <h1>{selectedPackage.name}</h1>
+            <p>{selectedPackage.duration}</p>
+          </div>
+        </section>
+
+        <section className="package-details-container">
+          <div className="package-details-content">
+            <h2>Tour Package Details</h2>
+            <p>{selectedPackage.description}</p>
+
+            <div className="package-duration-box">
+              <span>Duration</span>
+              <h3>{selectedPackage.duration}</h3>
+            </div>
+
+            <h2>Package Highlights</h2>
+            <div className="package-highlights">
+              {selectedPackage.highlights.map((highlight, index) => (
+                <div className="package-highlight" key={index}>
+                  <span>✓</span>
+                  {highlight}
+                </div>
+              ))}
+            </div>
+
+            <Link to="/packages" className="package-back-btn">
+              ← Back to Packages
+            </Link>
+          </div>
+
+          <aside className="package-booking-card">
+            <span className="price-label">Package Price</span>
+            <h2>₹{selectedPackage.price.toLocaleString('en-IN')}</h2>
+            <p>Per Person</p>
+
+            <hr />
+
+            <div className="package-booking-info">
+              <p>✓ {selectedPackage.duration}</p>
+              <p>✓ Sightseeing included</p>
+              <p>✓ Travel experience</p>
+            </div>
+
+            <Link
+              to="/booking"
+              state={{
+                packageId: selectedPackage.id,
+                packageName: selectedPackage.name,
+                packagePrice: selectedPackage.price
+              }}
+              className="package-book-btn"
+            >
+              Book This Package →
+            </Link>
+
+            <small>Book your next memorable holiday!</small>
+          </aside>
+        </section>
+      </div>
+
+      <Footer />
+    </>
+  );
 }
 
 export default PackageDetails;

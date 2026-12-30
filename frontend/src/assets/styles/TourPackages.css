@@ -1,13 +1,14 @@
 
+/* Main Page */
 .packages-page {
   background: #f5f8fc;
   min-height: 100vh;
   font-family: Arial, sans-serif;
 }
 
-/* Hero section */
+/* Hero Section */
 .packages-hero {
-  min-height: 350px;
+  min-height: 380px;
   background:
     linear-gradient(rgba(5, 30, 50, 0.65), rgba(5, 30, 50, 0.65)),
     url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600')
@@ -20,6 +21,10 @@
   color: white;
 }
 
+.packages-hero-content {
+  max-width: 800px;
+}
+
 .packages-hero-content span {
   color: #ffc857;
   font-size: 14px;
@@ -30,6 +35,7 @@
 .packages-hero-content h1 {
   font-size: 45px;
   margin: 18px 0;
+  line-height: 1.2;
 }
 
 .packages-hero-content p {
@@ -37,9 +43,32 @@
   max-width: 650px;
   line-height: 1.7;
   margin: auto;
+  color: #f1f5f9;
 }
 
-/* Packages section */
+/* Back to Dashboard Button */
+.packages-dashboard-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 25px;
+  background: #ffffff;
+  color: #176b3a;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.packages-dashboard-btn:hover {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #0d9488;
+  transform: translateY(-3px);
+}
+
+/* Packages Section */
 .packages-section {
   max-width: 1200px;
   margin: auto;
@@ -69,13 +98,14 @@
   font-size: 16px;
 }
 
-/* Package cards */
+/* Package Grid */
 .packages-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
 }
 
+/* Package Card */
 .package-card {
   background: white;
   border-radius: 16px;
@@ -89,6 +119,7 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
 }
 
+/* Package Image */
 .package-image {
   height: 240px;
   position: relative;
@@ -99,6 +130,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.4s ease;
 }
 
@@ -106,6 +138,7 @@
   transform: scale(1.08);
 }
 
+/* Duration Badge */
 .package-duration {
   position: absolute;
   bottom: 15px;
@@ -118,80 +151,131 @@
   font-weight: bold;
 }
 
-.package-content {
+/* Package Information */
+.package-info {
   padding: 24px;
 }
 
-.package-content h3 {
+.package-info h3 {
   color: #17324d;
   font-size: 22px;
   margin: 0 0 12px;
 }
 
-.package-content p {
+.package-info p {
   color: #718096;
   font-size: 14px;
   line-height: 1.7;
   min-height: 48px;
+  margin-bottom: 18px;
 }
 
-.package-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid #edf0f4;
-  margin-top: 20px;
-  padding-top: 20px;
-}
-
-.package-price small,
-.package-price span {
+.starting-price {
   display: block;
   color: #8995a3;
-  font-size: 12px;
+  font-size: 13px;
+  margin-bottom: 5px;
 }
 
-.package-price h2 {
+.package-info h2 {
   color: #0d9488;
-  font-size: 25px;
+  font-size: 27px;
   margin: 5px 0;
 }
 
-.package-btn {
+.per-person {
+  display: block;
+  color: #8995a3;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+/* View Package Button */
+.package-view-btn {
+  display: block;
   background: #0d9488;
   color: white;
   text-decoration: none;
-  padding: 12px 17px;
+  text-align: center;
+  padding: 13px 17px;
   border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.package-view-btn:hover {
+  background: #08766e;
+  transform: translateY(-2px);
+}
+
+/* Google Nearby Hotels Section */
+.package-google-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f4;
+}
+
+.package-google-links a {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border-radius: 7px;
+  text-decoration: none;
   font-size: 13px;
   font-weight: bold;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease;
 }
 
-.package-btn:hover {
-  background: #08766e;
+/* Google Search Button */
+.package-google-search {
+  background: #edf3ff;
+  color: #2456a6;
+  border: 1px solid #dce7fa;
 }
 
-/* Bottom CTA */
-.package-cta {
+.package-google-search:hover {
+  background: #2456a6;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Google Maps Button */
+.package-google-map {
+  background: #e7f5eb;
+  color: #176b36;
+  border: 1px solid #d3ead9;
+}
+
+.package-google-map:hover {
+  background: #176b36;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Bottom CTA Section */
+.packages-cta {
   background: #17324d;
   color: white;
   text-align: center;
   padding: 55px 20px;
 }
 
-.package-cta h2 {
+.packages-cta h2 {
   font-size: 30px;
   margin-bottom: 12px;
 }
 
-.package-cta p {
+.packages-cta p {
   color: #d5e0e9;
   margin-bottom: 25px;
+  font-size: 16px;
 }
 
-.cta-btn {
+.packages-contact-btn {
   display: inline-block;
   background: #ffc857;
   color: #17324d;
@@ -199,16 +283,26 @@
   padding: 13px 28px;
   border-radius: 7px;
   font-weight: bold;
+  transition: 0.3s ease;
 }
 
-.cta-btn:hover {
+.packages-contact-btn:hover {
   background: #f2b638;
+  transform: translateY(-3px);
 }
 
-/* Responsive design */
+/* Responsive Design */
 @media (max-width: 768px) {
+  .packages-hero {
+    min-height: 330px;
+  }
+
   .packages-hero-content h1 {
     font-size: 32px;
+  }
+
+  .packages-hero-content p {
+    font-size: 15px;
   }
 
   .packages-grid {
@@ -220,19 +314,43 @@
   }
 
   .package-image {
-    height: 210px;
+    height: 220px;
+  }
+
+  .packages-section {
+    padding: 45px 18px;
+  }
+
+  .packages-cta h2 {
+    font-size: 25px;
   }
 }
 
 @media (max-width: 450px) {
-  .package-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+  .packages-hero-content h1 {
+    font-size: 28px;
   }
 
-  .package-btn {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
+  .packages-hero-content span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .packages-dashboard-btn {
+    padding: 11px 20px;
+    font-size: 14px;
+  }
+
+  .package-info {
+    padding: 20px;
+  }
+
+  .package-info h3 {
+    font-size: 20px;
+  }
+
+  .package-google-links a {
+    font-size: 12px;
+    padding: 11px 8px;
   }
 }

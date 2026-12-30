@@ -1,11 +1,12 @@
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import API from '../services/api';
 import '../assets/styles/Auth.css';
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [mode, setMode] = useState('login');
 
@@ -144,10 +145,8 @@ function Login() {
         );
       }
 
-      // Replace old challenge ID with the new one
       setChallengeId(response.data.challengeId);
 
-      // Clear previous OTP
       setForm((previous) => ({
         ...previous,
         otp: ''
@@ -208,14 +207,20 @@ function Login() {
 
       setResendTimer(0);
 
-      // Redirect after 2 seconds
+      // Redirect after successful login
+      const user = response.data.user;
+
+      let redirectPath = '/dashboard';
+
+      if (user.role === 'admin') {
+        redirectPath = '/admin/dashboard';
+      } else {
+        redirectPath = location.state?.from || '/dashboard';
+      }
+
       setTimeout(() => {
-        if (response.data.user.role === 'admin') {
-          navigate('/admin/dashboard');
-        } else {
-          navigate('/dashboard');
-        }
-      }, 2000);
+        navigate(redirectPath, { replace: true });
+      }, 1500);
 
     } catch (error) {
       setMessage(
